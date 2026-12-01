@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudySwap — Peer Study Sessions</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="header">
+      <div class="header-left">
+        <div class="logo-icon">📚</div>
+        <div>
+          <h1>StudySwap</h1>
+          <p class="subtitle">Peer Study Session Booking System</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="status-badge" id="health-badge">
+          <span class="status-dot"></span>
+          <span id="health-text">Checking API...</span>
+        </div>
+        <button id="reset-btn" class="btn btn-secondary btn-sm" title="Reset all bookings and reload seed data">
+          🔄 Reset Database
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- Section 1: Study Sessions List -->
+      <section class="section">
+        <div class="section-header">
+          <div>
+            <h2>Available Study Sessions</h2>
+            <p class="section-desc">Select a session to book a seat. Capacity is strictly enforced at the data layer.</p>
+          </div>
+          <button id="refresh-sessions-btn" class="btn btn-secondary btn-sm">Refresh List</button>
+        </div>
+
+        <div class="sessions-grid" id="sessions-grid">
+          <div class="loading-spinner">Loading study sessions...</div>
+        </div>
+      </section>
+
+      <!-- Section 2: Quick Booking Form -->
+      <section class="section booking-section">
+        <h2>Book a Study Session</h2>
+        <form id="booking-form" class="booking-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="session-select">Session</label>
+              <select id="session-select" required>
+                <option value="">Select a session...</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="alias-input">Fictional Alias</label>
+              <div class="input-with-button">
+                <input type="text" id="alias-input" placeholder="e.g. owl42, falcon99" required maxlength="30">
+                <button type="button" id="random-alias-btn" class="btn btn-secondary" title="Generate random alias">🎲 Random</button>
+              </div>
+            </div>
+
+            <div class="form-group form-actions">
+              <button type="submit" id="book-submit-btn" class="btn btn-primary">Book Place</button>
+            </div>
+          </div>
+        </form>
+
+        <div id="booking-alert" class="alert hidden" role="alert"></div>
+      </section>
+
+      <!-- Section 3: Interactive Concurrency & Proof Tester -->
+      <section class="section concurrency-section">
+        <div class="concurrency-header">
+          <div>
+            <h2>⚡ Concurrency & Grade-Deciding Proofs</h2>
+            <p class="section-desc">Run real-time automated tests proving that the 4th booking on a 3-place session is impossible.</p>
+          </div>
+        </div>
+
+        <div class="test-button-row">
+          <button id="run-worked-example-btn" class="btn btn-warning">
+            🎯 Run Brief Worked Example (Fill S1 & Reject 4th)
+          </button>
+          <button id="run-concurrency-burst-btn" class="btn btn-danger">
+            💥 Fire 5 Simultaneous Requests for 1 Seat (Race Condition Test)
+          </button>
+          <button id="clear-results-btn" class="btn btn-secondary">Clear Results</button>
+        </div>
+
+        <div id="proof-results" class="proof-card hidden">
+          <div class="proof-header" id="proof-title">Proof Output</div>
+          <div id="proof-summary" class="proof-summary"></div>
+          <div class="table-responsive">
+            <table class="table" id="proof-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Request</th>
+                  <th>HTTP Status</th>
+                  <th>API Response Payload</th>
+                  <th>Result</th>
+                </tr>
+              </thead>
+              <tbody id="proof-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Current Bookings & Cancellation -->
+      <section class="section">
+        <div class="section-header">
+          <div>
+            <h2>Current Bookings</h2>
+            <p class="section-desc">Bookings persist across server restarts. Cancelling immediately frees the place.</p>
+          </div>
+          <button id="refresh-bookings-btn" class="btn btn-secondary btn-sm">Refresh Bookings</button>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table" id="bookings-table">
+            <thead>
+              <tr>
+                <th>Booking ID</th>
+                <th>Session</th>
+                <th>Alias</th>
+                <th>Status</th>
+                <th>Booked At</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="bookings-tbody">
+              <tr><td colspan="6" class="text-muted text-center">Loading bookings...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 5: Real-time API Traffic Inspector -->
+      <section class="section inspector-section">
+        <div class="section-header">
+          <div>
+            <h2>Terminal & API Request Inspector</h2>
+            <p class="section-desc">Live capture of every HTTP request, status code, and JSON payload handled by the server.</p>
+          </div>
+          <button id="clear-log-btn" class="btn btn-secondary btn-sm">Clear Log</button>
+        </div>
+        <div class="log-console" id="log-console">
+          <div class="log-entry text-muted">[System ready: SQLite file-backed database connected]</div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>StudySwap · Built for CareerSwami Full-Stack Web Development Project 1 · Zero Overbooking Architecture</p>
+    </footer>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
+

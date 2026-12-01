@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.*
+!.env.example
+npm-debug.log*
+data/*.db-shm
+data/*.db-walCS_full-stack-web-development_Starter_Kit/
+CareerSwami_Project1_full-stack-web-development.pdf
+data/*.db
+data/*.db-wal
+data/*.db-shm
